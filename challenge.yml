@@ -1,0 +1,24 @@
+name: "Spioniro Golubiro"
+author: "@jacuteglinomes"
+category: reverse
+description: "Шпиониро начал свои грязные делишки, но в этот раз столкнулся с трудностями<br><br>Создатель таска: @jacuteglinomes"
+value: 500
+type: dynamic
+
+image: .
+
+extra:
+    initial: 500
+    decay: 8
+    minimum: 100
+
+
+connection_info: ssh user@ctf.deflix.ru -p 2222
+
+files:
+    - files/task.zip
+
+flags:
+    - SSL_CTF{shp10n1r0_g0lub1r0_15_th3_b35t_it4l14n_br41nr0t}
+
+version: "0.1"

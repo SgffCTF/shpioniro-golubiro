@@ -1,0 +1,44 @@
+services:
+  task:
+    hostname: golubiro_task
+    pull_policy: always
+    restart: always
+    build:
+      context: ./app
+      dockerfile: ./Dockerfile
+    ports:
+      - 2222:2222
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 128M
+          pids: 100
+        reservations:
+          cpus: "0.2"
+          memory: 64M
+    networks:
+      - bridge_net
+
+  bot:
+    pull_policy: always
+    restart: always
+    build:
+      context: ./bot
+      dockerfile: ./Dockerfile
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 128M
+          pids: 100
+        reservations:
+          cpus: "0.2"
+          memory: 64M
+    depends_on:
+      - task
+    networks:
+      - bridge_net
+
+networks:
+  bridge_net:
